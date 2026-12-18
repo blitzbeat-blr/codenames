@@ -294,10 +294,30 @@ textarea.inp{min-height:110px;resize:vertical;font-size:14px;line-height:1.5}
 }
 .icon-btn.sure{width:auto;padding:0 12px;background:var(--red);border-color:transparent;color:#fff;font-weight:700;font-size:14px}
 .btn.sure{background:var(--red);border-color:transparent;color:#fff}
+.conn-check{margin-top:14px;padding:12px 14px;border-radius:14px;background:#0f1724;border:1px solid var(--line2);font-size:14px}
+.cc-title{font-weight:700;margin-bottom:8px}
+.cc-row{display:flex;justify-content:space-between;gap:10px;padding:4px 0;border-top:1px solid var(--line)}
+.cc-row .cc-st{color:var(--muted);white-space:nowrap}
+.cc-row.ok .cc-st{color:#5be39a}.cc-row.bad .cc-st{color:#ff8a7a}
+.cc-note{margin-top:8px;color:var(--muted);font-size:13px}
+/* мини-окно */
+.pip-holder{min-height:100vh;display:grid;place-items:center;padding:24px;text-align:center}
+.pip-box{max-width:420px;background:var(--panel);border:1px solid var(--line2);border-radius:20px;padding:28px 24px}
+.pip-box h2{margin:10px 0 8px;font:800 24px/1.1 var(--cond);text-transform:uppercase}
+.pip-box p{color:var(--muted);margin:0 0 18px}
+.pip-ic{width:54px;height:54px;color:var(--blue-l);fill:none;stroke:currentColor;stroke-width:1.6}
+.in-pip body{min-height:0}
+.in-pip .top{padding:6px 8px;gap:6px}
+.in-pip .brand{font-size:16px}.in-pip .brand .logo{width:26px;height:26px}.in-pip .brand .logo svg{width:19px;height:19px}
+.in-pip .layout{padding:0 6px 16px;gap:8px}
+.in-pip .status{margin-bottom:6px}
+.in-pip .area-spect{display:none}
+.status.my-turn{box-shadow:0 0 0 2px var(--green),0 0 22px rgba(47,191,113,.35);animation:myturn 1.6s ease-in-out infinite}
+@keyframes myturn{50%{box-shadow:0 0 0 2px var(--green),0 0 6px rgba(47,191,113,.15)}}
 </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<svg id="sprite" width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="i-agent" viewBox="0 0 64 64"><path d="M20.5 23.5c.6-8 4.9-12.5 11.5-12.5s10.9 4.5 11.5 12.5z"/><rect x="11" y="21.5" width="42" height="5" rx="2.5"/><path d="M23 27h18c0 6.5-4 11.5-9 11.5S23 33.5 23 27z"/><rect x="24" y="28.5" width="16" height="4" rx="2" fill-opacity=".35" fill="#000"/><path d="M11 60c1-11.5 9-17 21-17s20 5.5 21 17z"/><path d="M32 43l-4.5 5 4.5 9 4.5-9z" fill="#000" fill-opacity=".25"/></symbol>
   <symbol id="i-person" viewBox="0 0 64 64"><circle cx="32" cy="23" r="11"/><path d="M11 60c1-12.5 9-19 21-19s20 6.5 21 19z"/></symbol>
   <symbol id="i-target" viewBox="0 0 64 64"><path d="M32 6a26 26 0 1 0 0 52 26 26 0 0 0 0-52zm0 6a20 20 0 1 1 0 40 20 20 0 0 1 0-40z"/><path d="M29 2h6v17h-6zM29 45h6v17h-6zM2 29h17v6H2zM45 29h17v6H45z"/><circle cx="32" cy="32" r="5"/></symbol>
@@ -309,6 +329,7 @@ textarea.inp{min-height:110px;resize:vertical;font-size:14px;line-height:1.5}
   <symbol id="i-check" viewBox="0 0 24 24"><path d="M4.5 12.5l5 5 10-11" fill="none"/></symbol>
   <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2" fill="none"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1" fill="none"/></symbol>
   <symbol id="i-exit" viewBox="0 0 24 24"><path d="M15 4h4a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-4M10 17l-5-5 5-5M5 12h11" fill="none"/></symbol>
+  <symbol id="i-pip" viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="15" rx="2" fill="none"/><rect x="12" y="11.5" width="7.5" height="5.5" rx="1" fill="currentColor" stroke="none"/></symbol>
   <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none"/><path d="M12 7v5l3 2" fill="none"/></symbol>
 </svg>
 
@@ -316,6 +337,7 @@ textarea.inp{min-height:110px;resize:vertical;font-size:14px;line-height:1.5}
   <div class="brand"><div class="logo"><svg><use href="#i-agent"/></svg></div><span>Кодовые имена</span></div>
   <div class="grow"></div>
   <button class="chip-btn" id="roomChip" hidden title="Скопировать ссылку-приглашение"><span class="dot" id="connDot"></span>Комната <b id="roomCode"></b><svg class="i"><use href="#i-copy"/></svg></button>
+  <button class="icon-btn" id="btnPip" hidden title="Мини-окно поверх всех окон"><svg class="i"><use href="#i-pip"/></svg></button>
   <button class="icon-btn" id="btnRules" title="Правила">?</button>
   <button class="icon-btn" id="btnLeave" hidden title="Выйти из комнаты"><svg class="i"><use href="#i-exit"/></svg></button>
 </header>
@@ -336,7 +358,8 @@ textarea.inp{min-height:110px;resize:vertical;font-size:14px;line-height:1.5}
         <button class="btn" id="btnJoin">Войти</button>
       </div>
       <p class="home-msg" id="homeMsg"></p>
-      <div class="home-foot"><button class="link" id="btnRules2">Правила игры</button><label class="srv" title="Через какой бесплатный сервер связи создавать комнату. Друзья найдут её автоматически.">Сервер: <select id="srvSel"></select><span class="caret">▾</span></label></div>
+      <div class="home-foot"><span><button class="link" id="btnRules2">Правила игры</button> · <button class="link" id="btnCheck">Проверить связь</button></span><label class="srv" title="Через какой бесплатный сервер связи создавать комнату. Друзья найдут её автоматически.">Сервер: <select id="srvSel"></select><span class="caret">▾</span></label></div>
+      <div class="conn-check" id="connCheck" hidden></div>
     </div>
   </section>
 
@@ -448,7 +471,17 @@ textarea.inp{min-height:110px;resize:vertical;font-size:14px;line-height:1.5}
     <ul>
       <li>Создайте комнату и отправьте друзьям ссылку или 6-значный код.</li>
       <li>Если вкладка закрылась — откройте ссылку снова и войдите под тем же именем: место в команде сохранится.</li>
+      <li>Кнопка <b>⧉</b> вверху (Chrome, Edge, Яндекс Браузер на компьютере) открывает игру в мини-окне поверх всех программ — можно работать и играть параллельно.</li>
     </ul>
+  </div>
+</div>
+
+<div class="pip-holder" id="pipHolder" hidden>
+  <div class="pip-box">
+    <svg class="pip-ic"><use href="#i-pip"/></svg>
+    <h2>Игра открыта в мини-окне</h2>
+    <p>Оно висит поверх всех программ — можно работать и играть параллельно.</p>
+    <button class="btn primary" id="pipBack" type="button">Вернуть игру во вкладку</button>
   </div>
 </div>
 
@@ -1088,11 +1121,16 @@ class MiniMqtt {
     let flags = 0x02; // clean session
     const parts = [Uint8Array.from([0, 4, 77, 81, 84, 84, 4])];
     if (o.will) flags |= 0x04 | (o.will.retain ? 0x20 : 0);
+    if (o.user) flags |= 0x80 | (o.pass != null ? 0x40 : 0);
     parts.push(Uint8Array.from([flags, o.keepalive >> 8, o.keepalive & 255]));
     parts.push(MiniMqtt.str(o.clientId));
     if (o.will) {
       parts.push(MiniMqtt.str(o.will.topic));
       parts.push(MiniMqtt.str(MiniMqtt.enc(o.will.payload || '')));
+    }
+    if (o.user) {
+      parts.push(MiniMqtt.str(o.user));
+      if (o.pass != null) parts.push(MiniMqtt.str(o.pass));
     }
     this._send(MiniMqtt.packet(0x10, MiniMqtt.cat(parts)));
   }
@@ -1185,8 +1223,13 @@ class MiniMqtt {
     this.connected = false;
     if (this.ws) {
       const ws = this.ws; this.ws = null;
-      ws.onopen = ws.onmessage = ws.onerror = ws.onclose = null;
-      try { ws.close(); } catch (e) {}
+      ws.onmessage = ws.onerror = ws.onclose = null;
+      if (ws.readyState === 0) {
+        ws.onopen = () => { try { ws.close(); } catch (e) {} };
+      } else {
+        ws.onopen = null;
+        try { ws.close(); } catch (e) {}
+      }
     }
     if (was && this.onclose) { const f = this.onclose; this.onclose = null; f(); }
   }
@@ -1200,11 +1243,12 @@ MiniMqtt.td = new TextDecoder();
 
 const CFG = {
   prefix: 'cnru-7f3a9/v1/',
+  // порядок важен: комната создаётся на первом доступном. Shiftr работает через порт 443 — его не режут даже рабочие сети.
   brokers: [
-    'wss://broker.emqx.io:8084/mqtt',
-    'wss://broker.hivemq.com:8884/mqtt',
-    'wss://mqtt.eclipseprojects.io:443/mqtt',
-    'wss://test.mosquitto.org:8081/mqtt'
+    { url: 'wss://public.cloud.shiftr.io', user: 'public', pass: 'public', name: 'Shiftr (порт 443)' },
+    { url: 'wss://broker.hivemq.com:8884/mqtt', name: 'HiveMQ' },
+    { url: 'wss://test.mosquitto.org:8081/mqtt', name: 'Mosquitto' },
+    { url: 'wss://broker.emqx.io:8084/mqtt', name: 'EMQX' }
   ],
   keepalive: 30,
   heartbeat: 10000,
@@ -1212,10 +1256,11 @@ const CFG = {
   hostGrace: 3000
 };
 const params = new URLSearchParams(location.search);
-if (params.get('broker')) CFG.brokers = params.get('broker').split(',').filter(Boolean);
+if (params.get('broker')) CFG.brokers = params.get('broker').split(',').filter(Boolean).map(url => ({ url, name: url.replace(/^wss?:\/\//, '') }));
 
 /* ---------- утилиты ---------- */
-const $ = id => document.getElementById(id);
+let uiDoc = document; // документ, где сейчас интерфейс: вкладка или мини-окно
+const $ = id => uiDoc.getElementById(id);
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const store = (s, k, v) => {
   try {
@@ -1247,40 +1292,45 @@ const clientId = 'cn' + myId + genId(4);
 
 /* ---------- состояние сети ---------- */
 const net = {
-  client: null, url: null, code: null, base: '', connected: false, leaving: false, reconnecting: false,
+  client: null, broker: null, code: null, base: '', connected: false, leaving: false, reconnecting: false,
   S: null, pres: {}, pending: new Map(), seq: 0, offset: 0, hostDeadSince: 0,
   joined: false, name: '', enterAt: 0, pubQueued: false, lastPub: 0, timeoutFor: 0, lastRx: 0, lastPres: 0, lastTick: 0,
-  reconnTimer: null, backoff: 1000, recentErr: new Map(), revealing: -1, cancel: false
+  reconnTimer: null, backoff: 1000, recentErr: new Map(), revealing: -1, cancel: false, lastDupPub: 0
 };
 const topic = sfx => net.base + sfx;
 
-function makeClient(url, code) {
-  return new MiniMqtt(url, {
-    clientId, keepalive: CFG.keepalive,
-    will: { topic: CFG.prefix + code + '/pres/' + myId, payload: '', retain: true }
+function makeClient(b, code) {
+  return new MiniMqtt(b.url, {
+    clientId, keepalive: CFG.keepalive, user: b.user, pass: b.pass,
+    will: code ? { topic: CFG.prefix + code + '/pres/' + myId, payload: '', retain: true } : undefined
   });
 }
 
-/* Ищем комнату на всех серверах параллельно: где лежит её состояние — там и играем */
-function findRoom(code) {
+/* Ищем комнату: сначала на основном (или запомненном) сервере, остальные подключаем, только если там её нет */
+function findRoom(code, preferUrl) {
   const base = CFG.prefix + code + '/';
+  const list = CFG.brokers.slice();
+  const pi = list.findIndex(b => b.url === preferUrl);
+  if (pi > 0) list.unshift(list.splice(pi, 1)[0]);
   return new Promise((resolve, reject) => {
-    let left = CFG.brokers.length, any = 0, done = false;
-    const all = [];
-    const oneDone = () => {
-      if (--left === 0 && !done) { done = true; reject(new Error(!any ? 'offline' : any < CFG.brokers.length ? 'notfound-partial' : 'notfound')); }
+    let left = list.length, any = 0, done = false, second = false, t2 = 0;
+    const tries = [];
+    const startRest = () => { if (second || done) return; second = true; clearTimeout(t2); list.slice(1).forEach(start); };
+    const finishOne = () => {
+      if (--left === 0 && !done) { done = true; clearTimeout(t2); reject(new Error(!any ? 'offline' : any < list.length ? 'notfound-partial' : 'notfound')); }
+      else startRest();
     };
-    CFG.brokers.forEach(url => {
-      const c = makeClient(url, code), buf = [];
+    const start = b => {
+      const c = makeClient(b, code), buf = [];
       let settled = false;
-      const giveUp = () => { if (settled) return; settled = true; c.onmessage = null; c.end(); oneDone(); };
-      all.push({ c, stop: giveUp });
+      const giveUp = () => { if (settled) return; settled = true; c.onmessage = null; c.end(); finishOne(); };
+      tries.push({ c, stop: giveUp });
       c.onmessage = (t, p, r) => {
         buf.push([t, p, r]);
         if (!done && t === base + 'state' && p.length) {
-          done = true; settled = true;
-          all.forEach(o => { if (o.c !== c) o.stop(); });
-          resolve({ client: c, url, buf, code });
+          done = true; settled = true; clearTimeout(t2);
+          tries.forEach(o => { if (o.c !== c) o.stop(); });
+          resolve({ client: c, broker: b, buf, code });
         }
       };
       c.connect(6500)
@@ -1289,7 +1339,9 @@ function findRoom(code) {
           return c.subscribe([base + '#']).then(() => { any++; return sleep(2600); }).then(giveUp);
         })
         .catch(giveUp);
-    });
+    };
+    start(list[0]);
+    t2 = setTimeout(startRest, 2500);
   });
 }
 
@@ -1300,16 +1352,16 @@ async function createRoom() {
     let connectedSomewhere = false;
     const sel = $('srvSel').value;
     const list = sel !== '' && CFG.brokers[+sel] ? [CFG.brokers[+sel]] : CFG.brokers;
-    for (const url of list) {
+    for (const b of list) {
       if (net.cancel) throw new Error('cancel');
-      const c = makeClient(url, code), buf = [];
+      const c = makeClient(b, code), buf = [];
       let taken = false;
       c.onmessage = (t, p, r) => { buf.push([t, p, r]); if (t === base + 'state' && p.length) taken = true; };
       try { await c.connect(6500); await c.subscribe([base + '#']); } catch (e) { c.end(); continue; }
       connectedSomewhere = true;
       await sleep(800);
       if (taken) { c.end(); break; } // код занят — пробуем другой
-      return { client: c, url, buf, code };
+      return { client: c, broker: b, buf, code };
     }
     if (!connectedSomewhere) throw new Error('offline');
   }
@@ -1317,7 +1369,8 @@ async function createRoom() {
 }
 
 function attach(res) {
-  net.client = res.client; net.url = res.url; net.code = res.code; net.base = CFG.prefix + res.code + '/';
+  net.client = res.client; net.broker = res.broker; net.code = res.code; net.base = CFG.prefix + res.code + '/';
+  store('s', 'cn_room_srv', res.broker.url);
   net.connected = true; net.leaving = false; net.backoff = 1000;
   res.client.onmessage = onMsg;
   res.client.onclose = onClose;
@@ -1341,7 +1394,7 @@ function scheduleReconnect(delay) {
 async function reconnect() {
   if (net.leaving || !net.code || net.connected || net.reconnecting) return;
   net.reconnecting = true;
-  const code = net.code, c = makeClient(net.url, code), buf = [];
+  const code = net.code, c = makeClient(net.broker, code), buf = [];
   c.onmessage = (t, p, r) => buf.push([t, p, r]);
   try { await c.connect(7000); await c.subscribe([net.base + '#']); }
   catch (e) { c.end(); net.reconnecting = false; if (!net.leaving && net.code === code) scheduleReconnect(); return; }
@@ -1475,6 +1528,7 @@ function hostApply(a) {
   if (S.acks.includes(a.aid)) {
     const e = net.recentErr.get(a.aid);
     if (e) sendErr(a.from, a.aid, e);
+    else if (Date.now() - net.lastDupPub > 1500) { net.lastDupPub = Date.now(); publishState(); } // клиент не получил состояние — шлём ещё раз
     return;
   }
   const prev = snap(S);
@@ -1634,13 +1688,15 @@ async function enter(mode, codeIn) {
   net.cancel = false;
   busy(true, mode === 'create' ? 'Создаём комнату…' : 'Ищем комнату ' + fmtCode(code) + '…');
   let res;
-  try { res = mode === 'create' ? await createRoom() : await findRoom(code); }
+  const prefer = store('s', 'cn_room') === code ? store('s', 'cn_room_srv') : null;
+  try { res = mode === 'create' ? await createRoom() : await findRoom(code, prefer); }
   catch (e) {
     busy(false);
     if (net.cancel) return;
     homeMsg(e.message === 'notfound' ? 'Комната ' + fmtCode(code) + ' не найдена. Проверьте код.'
-      : e.message === 'notfound-partial' ? 'Комната ' + fmtCode(code) + ' не найдена. Проверьте код. Если он верный — часть игровых серверов у вас недоступна, попробуйте другую сеть или VPN.'
-      : 'Нет связи с игровым сервером. Проверьте интернет и попробуйте ещё раз.');
+      : e.message === 'notfound-partial' ? 'Комната ' + fmtCode(code) + ' не найдена. Если код верный — у вас недоступен сервер, на котором она создана. Нажмите «Проверить связь» и попросите создателя пересоздать комнату на сервере, который у вас работает.'
+      : 'Нет связи с игровыми серверами. Обычно это ограничения сети (рабочий Wi-Fi, ограниченный мобильный интернет). Попробуйте другую сеть или VPN, подробнее — «Проверить связь».');
+    if (e.message !== 'notfound') checkConnection();
     return;
   }
   if (net.cancel) { res.client.end(); busy(false); return; }
@@ -1666,12 +1722,13 @@ function exitRoom(msg) {
   }
   net.client = null; net.connected = false; net.code = null; net.S = null; net.pres = {};
   net.pending.clear(); net.joined = false; net.enterAt = 0; logKey = '';
-  store('s', 'cn_room', null);
+  store('s', 'cn_room', null); store('s', 'cn_room_srv', null);
   try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
   busy(false);
   show('home');
   renderConn();
   document.title = 'Кодовые имена — онлайн';
+  if (pipWin) pipWin.close();
   if (msg) toast(msg);
 }
 
@@ -1719,6 +1776,7 @@ function show(screen) {
   $('room').hidden = screen !== 'room';
   $('roomChip').hidden = screen !== 'room';
   $('btnLeave').hidden = screen !== 'room';
+  $('btnPip').hidden = screen !== 'room' || !PIP_OK;
   if (screen === 'home') prefillHome();
 }
 
@@ -1740,7 +1798,7 @@ function renderConn() {
   const on = net.connected;
   $('connDot').className = 'dot' + (on ? '' : ' off');
   $('connBanner').hidden = on || !net.code || !net.joined;
-  let host = ''; try { host = new URL(net.url).hostname; } catch (e) {}
+  const host = net.broker ? net.broker.name : '';
   $('roomChip').title = (on ? 'Подключено' : 'Нет связи') + (host ? ' · сервер ' + host : '') + ' — нажмите, чтобы скопировать ссылку';
 }
 
@@ -1750,10 +1808,11 @@ function inviteLink() {
 }
 
 async function copyText(t) {
-  try { await navigator.clipboard.writeText(t); return true; } catch (e) {}
+  const w = uiDoc.defaultView || window;
+  try { await w.navigator.clipboard.writeText(t); return true; } catch (e) {}
   try {
     const ta = el('textarea'); ta.value = t; ta.style.cssText = 'position:fixed;opacity:0;top:0;left:0';
-    document.body.appendChild(ta); ta.select(); const ok = document.execCommand('copy'); ta.remove(); return ok;
+    uiDoc.body.appendChild(ta); ta.select(); const ok = uiDoc.execCommand('copy'); ta.remove(); return ok;
   } catch (e) { return false; }
 }
 
@@ -1775,7 +1834,7 @@ function fitAll() {
   needFit = false;
   const MIN = 9;
   cards.forEach(v => { const st = v.ws.style; st.fontSize = st.transform = st.maxWidth = st.overflow = ''; });
-  const m = cards.map(v => [v.ws.parentElement.clientWidth - 2, v.ws.scrollWidth, parseFloat(getComputedStyle(v.ws).fontSize)]);
+  const m = cards.map(v => [v.ws.parentElement.clientWidth - 2, v.ws.scrollWidth, parseFloat(v.ws.ownerDocument.defaultView.getComputedStyle(v.ws).fontSize)]);
   cards.forEach((v, i) => {
     const [avail, need, fs] = m[i];
     if (!(avail > 0 && need > avail)) return;
@@ -1883,8 +1942,8 @@ function renderLobby(S, me) {
   $('customField').hidden = !custom;
   const ta = $('customWords');
   ta.readOnly = !admin;
-  if (document.activeElement !== ta && ta.value !== S.settings.custom) ta.value = S.settings.custom;
-  const cnt = G.parseWords(document.activeElement === ta ? ta.value : S.settings.custom).length;
+  if (uiDoc.activeElement !== ta && ta.value !== S.settings.custom) ta.value = S.settings.custom;
+  const cnt = G.parseWords(uiDoc.activeElement === ta ? ta.value : S.settings.custom).length;
   $('customCount').textContent = 'Слов: ' + cnt + (cnt < 25 ? ' — нужно ещё ' + (25 - cnt) : ' ✓');
   $('lobbyActions').hidden = !admin;
   const note = $('lobbyNote');
@@ -2006,7 +2065,7 @@ function renderClue(S, me) {
   const form = $('clueForm'), showBox = $('clueShow'), hint = $('clueHint');
   const mySpyTurn = S.phase === 'play' && g.stage === 'clue' && me.role === 'spy' && me.team === g.turn;
   form.hidden = !mySpyTurn;
-  if (!mySpyTurn) { if ($('clueWord').value && document.activeElement !== $('clueWord')) $('clueWord').value = ''; }
+  if (!mySpyTurn) { if ($('clueWord').value && uiDoc.activeElement !== $('clueWord')) $('clueWord').value = ''; }
   showBox.textContent = '';
   hint.textContent = '';
   if (S.phase === 'over') {
@@ -2132,6 +2191,8 @@ function render() {
   const g = S.game;
   const myTurn = S.phase === 'play' && g && me.team === g.turn && ((g.stage === 'clue' && me.role === 'spy') || (g.stage === 'guess' && me.role === 'op'));
   document.title = (myTurn ? '● Ваш ход · ' : '') + 'Кодовые имена · ' + fmtCode(S.room);
+  if (uiDoc !== document) uiDoc.title = document.title;
+  $('status').classList.toggle('my-turn', !!myTurn);
   if (net.revealing >= 0 && (!S.game || S.game.rev[net.revealing])) net.revealing = -1;
 }
 
@@ -2184,6 +2245,68 @@ function effects(prev, S) {
   }
 }
 
+/* ---------- мини-окно поверх всех окон (Document Picture-in-Picture, Chrome/Edge на компьютере) ---------- */
+const PIP_OK = 'documentPictureInPicture' in window;
+let pipWin = null, pipHintShown = false, pipOpening = false;
+const pipKey = e => { if (e.key === 'Escape') $('rules').hidden = true; };
+const pipResize = () => { clearTimeout(fitTimer); fitTimer = setTimeout(fitAll, 120); };
+
+async function openPip(auto) {
+  if (!PIP_OK || pipWin || pipOpening || !net.code) return;
+  pipOpening = true;
+  let w;
+  try { w = await documentPictureInPicture.requestWindow({ width: 440, height: 780 }); }
+  catch (e) { pipOpening = false; if (!auto) toast('Браузер не дал открыть мини-окно', true); return; }
+  pipOpening = false;
+  pipWin = w;
+  const d = w.document;
+  d.title = document.title;
+  document.querySelectorAll('style').forEach(st => d.head.appendChild(st.cloneNode(true)));
+  d.documentElement.lang = 'ru';
+  d.documentElement.classList.add('in-pip');
+  const holder = document.getElementById('pipHolder');
+  [...document.body.childNodes].forEach(n => {
+    if (n === holder || n.nodeName === 'SCRIPT') return;
+    if (n.id === 'sprite') d.body.appendChild(n.cloneNode(true)); // иконки нужны в обоих окнах
+    else d.body.appendChild(n);
+  });
+  holder.hidden = false;
+  uiDoc = d;
+  $('btnPip').title = 'Вернуть игру во вкладку';
+  w.addEventListener('pagehide', pipClosed, { once: true });
+  w.addEventListener('resize', pipResize);
+  d.addEventListener('keydown', pipKey);
+  try { d.fonts.ready.then(fitAll); } catch (e) {}
+  needFit = true; render(); fitAll();
+}
+
+function pipClosed() {
+  if (!pipWin) return;
+  const d = pipWin.document, holder = document.getElementById('pipHolder');
+  [...d.body.childNodes].forEach(n => { if (n.id !== 'sprite') document.body.insertBefore(n, holder); });
+  holder.hidden = true;
+  pipWin = null;
+  uiDoc = document;
+  $('btnPip').title = 'Мини-окно поверх всех окон';
+  needFit = true; render(); fitAll();
+}
+
+// браузер открывает такое окно только сразу после нажатия на страницу: пробуем, когда игру сворачивают
+function tryAutoPip() {
+  if (!PIP_OK || pipWin || !net.code || !net.joined) return;
+  const ua = navigator.userActivation;
+  if (ua && !ua.isActive) return;
+  openPip(true);
+}
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'hidden') tryAutoPip();
+  else if (PIP_OK && !pipWin && net.joined && !pipHintShown) {
+    pipHintShown = true;
+    toast('Совет: кнопка ⧉ вверху открывает игру в мини-окне поверх всех программ');
+  }
+});
+try { navigator.mediaSession.setActionHandler('enterpictureinpicture', () => openPip(true)); } catch (e) {}
+
 /* ---------- обработчики ---------- */
 function prefillHome() {
   const n = store('l', 'cn_name');
@@ -2196,22 +2319,48 @@ function prefillHome() {
   }
 }
 
-function hostLabel(u) {
-  let h = u; try { h = new URL(u).hostname; } catch (e) {}
-  const known = { 'broker.emqx.io': 'EMQX', 'broker.hivemq.com': 'HiveMQ', 'mqtt.eclipseprojects.io': 'Eclipse', 'test.mosquitto.org': 'Mosquitto' };
-  return known[h] || h;
+/* проверка: какие серверы связи доступны из этой сети */
+async function checkConnection() {
+  const box = $('connCheck');
+  box.hidden = false; box.textContent = '';
+  box.appendChild(el('div', 'cc-title', 'Проверка связи с серверами'));
+  const rows = CFG.brokers.map(b => {
+    const r = el('div', 'cc-row');
+    r.append(el('span', 'cc-name', b.name), el('span', 'cc-st', 'проверяем…'));
+    box.appendChild(r); return r;
+  });
+  const note = el('div', 'cc-note'); box.appendChild(note);
+  const ok = await Promise.all(CFG.brokers.map(async (b, i) => {
+    const t0 = Date.now();
+    const c = new MiniMqtt(b.url, { clientId: 'cnt' + genId(12), keepalive: 30, user: b.user, pass: b.pass });
+    try {
+      await c.connect(8000); c.end();
+      rows[i].classList.add('ok'); rows[i].lastChild.textContent = '✓ ' + ((Date.now() - t0) / 1000).toFixed(1).replace('.', ',') + ' с';
+      return true;
+    } catch (e) {
+      c.end(); rows[i].classList.add('bad'); rows[i].lastChild.textContent = '✗ недоступен';
+      return false;
+    }
+  }));
+  const n = ok.filter(Boolean).length;
+  note.textContent = !n ? 'Ни один сервер не отвечает — сеть блокирует такие подключения. Попробуйте другую сеть (мобильный интернет, домашний Wi-Fi) или VPN.'
+    : n < ok.length ? 'Часть серверов недоступна. Играть можно, если комната создана на сервере с ✓ — создатель выбирает его внизу, в «Сервер».'
+    : 'Все серверы доступны.';
 }
 
 function init() {
   buildBoard();
   const srv = $('srvSel');
-  [['', 'авто']].concat(CFG.brokers.map((u, i) => [String(i), hostLabel(u)])).forEach(([v, t]) => {
+  [['', 'авто']].concat(CFG.brokers.map((b, i) => [String(i), b.name])).forEach(([v, t]) => {
     const o = el('option', '', t); o.value = v; srv.appendChild(o);
   });
   const savedSrv = store('l', 'cn_srv');
   if (savedSrv && CFG.brokers[+savedSrv]) srv.value = savedSrv;
   srv.onchange = () => store('l', 'cn_srv', srv.value || null);
   $('btnCreate').onclick = () => enter('create');
+  $('btnPip').onclick = () => { if (pipWin) pipWin.close(); else openPip(false); };
+  document.getElementById('pipBack').onclick = () => { if (pipWin) pipWin.close(); };
+  $('btnCheck').onclick = checkConnection;
   $('btnJoin').onclick = () => enter('join', $('inCode').value);
   $('inCode').addEventListener('keydown', e => { if (e.key === 'Enter') enter('join', $('inCode').value); });
   $('inName').addEventListener('keydown', e => {
